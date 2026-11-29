@@ -2,7 +2,7 @@
 // ------------------------------------------------------------------
 // Interrupteurs : passer à true quand le fichier est dans public/media/vision/
 // ------------------------------------------------------------------
-const hasShowreel = false;   // videos/showreel-2026.mp4 + posters/showreel-2026.jpg
+const hasShowreel = true;    // videos/showreel-2026.mp4 + posters/showreel-2026.jpg
 const hasPapaCroque = true;  // videos/project-papa-croque-{teaser,interview,capsule}.mp4
 const hasConte = true;       // videos/project-conte-teaser.mp4 + posters/project-conte-teaser.jpg
 const googleReviewsUrl = ''; // lien de la fiche Google quand elle existe
@@ -776,7 +776,9 @@ const works = [
       .stat strong { color: var(--accent); }
 
       .hero--wide { grid-template-columns: 1fr; min-height: auto; }
-      .hero--wide .hero__copy { padding-bottom: clamp(28px, 4vw, 48px); }
+      .hero--wide .hero__copy { padding-top: clamp(30px, 4vw, 54px); padding-bottom: clamp(24px, 3vw, 36px); gap: clamp(20px, 2.4vw, 30px); }
+      .hero--wide h1 { margin-top: 22px; font-size: clamp(2.6rem, 5.6vw, 5rem); }
+      .hero--wide h1 span { display: inline; }
       .hero--wide .hero__media { border-left: 0; border-top: 1px solid var(--line); }
       .hero--wide .poster { min-height: 0; aspect-ratio: 16 / 9; }
       .hero--wide .media-video { filter: none; min-height: 0; }
