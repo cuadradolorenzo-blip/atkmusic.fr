@@ -77,6 +77,9 @@ const clients = [
   }
 ];
 
+// Défilement : le dernier logo est placé en tête, hors champ, pour que le premier de la liste démarre bien visible.
+const marqueeItems = [clients[clients.length - 1], ...clients.slice(0, -1)];
+
 const works = [
   ...(hasPapaCroque ? [{
     slug: 'papa-croque-teaser', tag: 'Commerces', title: 'Papa Croque',
@@ -860,27 +863,34 @@ const works = [
       .clients { padding: clamp(28px, 3.6vw, 44px) 0; border-bottom: 1px solid var(--line); }
       .clients .label { display: block; margin: 0 var(--pad) 26px; }
       .marquee {
-        --cell: 190px; --k: 1;
+        --gap: 76px; --k: 1; --inset: 44px;
         overflow: hidden;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
       }
       .marquee__track {
+        --start: calc((var(--lead) * var(--k) + var(--gap)) * -1 + var(--inset));
         margin: 0; padding: 0; list-style: none;
         display: flex; align-items: center; width: max-content;
-        animation: marquee 60s linear infinite;
-        will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0);
+        transform: translate3d(var(--start), 0, 0);
+        animation: marquee 75s linear infinite; animation-play-state: paused;
+        will-change: transform; backface-visibility: hidden;
       }
+      .marquee__track.is-running { animation-play-state: running; }
       .marquee:hover .marquee__track { animation-play-state: paused; }
-      .marquee__track li { flex: 0 0 var(--cell); width: var(--cell); height: 72px; display: grid; place-items: center; }
+      /* écart constant entre les bords des logos, quelle que soit leur largeur */
+      .marquee__track li { flex: none; height: 72px; display: grid; place-items: center; padding-right: var(--gap); }
       .marquee__track img {
         display: block; max-width: none; opacity: 0.9;
         width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k));
       }
-      @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+      @keyframes marquee {
+        from { transform: translate3d(var(--start), 0, 0); }
+        to { transform: translate3d(calc(var(--start) - 50%), 0, 0); }
+      }
       @media (prefers-reduced-motion: reduce) {
         .marquee { -webkit-mask-image: none; mask-image: none; }
-        .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 18px; }
+        .marquee__track { animation: none; transform: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 18px; padding-left: var(--gap); }
         .marquee__track li[aria-hidden="true"] { display: none; }
       }
 
@@ -939,8 +949,8 @@ const works = [
 
       @media (max-width: 900px) {
         .entries { grid-template-columns: 1fr; }
-        .marquee { --cell: 138px; --k: 0.78; }
-        .marquee__track { animation-duration: 46s; }
+        .marquee { --gap: 46px; --k: 0.78; --inset: 18px; }
+        .marquee__track { animation-duration: 56s; }
         .marquee__track li { height: 58px; }
         .feature { margin-right: var(--pad); }
         .mobile-cta {
@@ -1014,8 +1024,8 @@ const works = [
       <section class="clients" aria-label="Clients">
         <span class="label">Ils m’ont fait confiance</span>
         <div class="marquee">
-          <ul class="marquee__track">
-            {[0, 1].map((copy) => clients.map((c) => (
+          <ul class="marquee__track" style={`--lead:${marqueeItems[0].w}px`} data-marquee>
+            {[0, 1].map((copy) => marqueeItems.map((c) => (
               <li aria-hidden={copy === 1 ? 'true' : undefined}>
                 <img src={c.logo} alt={copy === 0 ? c.name : ''} width={c.w} height={c.h} style={`--w:${c.w}px;--h:${c.h}px`} loading="eager" decoding="sync" />
               </li>
@@ -1335,6 +1345,18 @@ const works = [
         videos.forEach((video) => observer.observe(video));
       } else {
         videos.forEach((video) => video.play().catch(() => {}));
+      }
+
+      // Bandeau de logos : ne démarre que lorsqu'il est à l'écran
+      const marquee = document.querySelector('[data-marquee]');
+      if (marquee) {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            entries.forEach((entry) => marquee.classList.toggle('is-running', entry.isIntersecting));
+          }, { threshold: 0.6 }).observe(marquee.parentElement);
+        } else {
+          marquee.classList.add('is-running');
+        }
       }
 
       // Son du showreel
