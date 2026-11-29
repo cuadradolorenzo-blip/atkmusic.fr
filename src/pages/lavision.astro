@@ -13,16 +13,68 @@ const whatsapp = `https://wa.me/${phoneIntl}`;
 const jsonLd = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ATKAMA", "alternateName": "ATK Music", "description": "Studio vidéo dans le Var : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes.", "url": "https://atkmusic.fr/lavision/", "image": "https://atkmusic.fr/images/lavision-og.jpg", "telephone": "+33750636318", "email": "contact@atkmusic.fr", "founder": {"@type": "Person", "name": "Lorenzo Cuadrado"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Var"}, {"@type": "AdministrativeArea", "name": "Provence-Alpes-Côte d'Azur"}], "address": {"@type": "PostalAddress", "addressRegion": "Var", "addressCountry": "FR"}, "sameAs": ["https://instagram.com/at_kama"], "knowsAbout": ["Vidéo", "Montage vidéo", "Tournage", "Prise de son", "Contenus pour les réseaux sociaux"]};
 const instagram = 'https://instagram.com/at_kama';
 
-// Mettre logo: '/media/vision/logos/xxx.svg' pour afficher un logo à la place du nom.
+// Logos : PNG blancs sur fond transparent, dans public/media/vision/logos/ (w et h = taille d'affichage).
 const clients = [
-  { name: 'Oregon Productions', logo: '' },
-  { name: 'Guide Sainte-Baume', logo: '' },
-  { name: 'Arts...Monie éditions', logo: '' },
-  { name: 'Papa Croque', logo: '' },
-  { name: 'Sushi Pearl', logo: '' },
-  { name: 'Kobalt Tattoo', logo: '' },
-  { name: 'Atelier Tekniika', logo: '' },
-  { name: 'École de la 2e chance du Var', logo: '' },
+  {
+    "name": "Oregon Productions",
+    "logo": "/media/vision/logos/oregon-productions.png",
+    "w": 124,
+    "h": 61
+  },
+  {
+    "name": "Guide Sainte-Baume",
+    "logo": "/media/vision/logos/guide-sainte-baume.png",
+    "w": 126,
+    "h": 60
+  },
+  {
+    "name": "Arts...Monie éditions",
+    "logo": "/media/vision/logos/arts-monie-editions.png",
+    "w": 90,
+    "h": 66
+  },
+  {
+    "name": "Papa Croque",
+    "logo": "/media/vision/logos/papa-croque.png",
+    "w": 67,
+    "h": 66
+  },
+  {
+    "name": "Sushi Pearl",
+    "logo": "/media/vision/logos/sushi-pearl.png",
+    "w": 105,
+    "h": 66
+  },
+  {
+    "name": "Kobalt Tattoo",
+    "logo": "/media/vision/logos/kobalt-tattoo.png",
+    "w": 30,
+    "h": 66
+  },
+  {
+    "name": "Atelier Tekniika",
+    "logo": "/media/vision/logos/atelier-tekniika.png",
+    "w": 45,
+    "h": 66
+  },
+  {
+    "name": "École de la 2e chance du Var",
+    "logo": "/media/vision/logos/e2c-var.png",
+    "w": 63,
+    "h": 66
+  },
+  {
+    "name": "Groover",
+    "logo": "/media/vision/logos/groover.png",
+    "w": 200,
+    "h": 32
+  },
+  {
+    "name": "TuneCore",
+    "logo": "/media/vision/logos/tunecore.png",
+    "w": 200,
+    "h": 35
+  }
 ];
 
 const works = [
@@ -805,20 +857,27 @@ const works = [
       }
       .sound-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-      .clients { padding: clamp(30px, 4vw, 48px) var(--pad); border-bottom: 1px solid var(--line); }
-      .clients .label { display: block; margin-bottom: 22px; }
-      .clients ul {
+      .clients { padding: clamp(28px, 3.6vw, 44px) 0; border-bottom: 1px solid var(--line); }
+      .clients .label { display: block; margin: 0 var(--pad) 26px; }
+      .marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .marquee__track {
         margin: 0; padding: 0; list-style: none;
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+        display: flex; align-items: center; width: max-content;
+        animation: marquee 55s linear infinite;
       }
-      .clients li {
-        display: grid; place-items: center; text-align: center;
-        min-height: 92px; padding: 16px 14px;
-        border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-        color: #e4e4e4; font-size: 0.74rem; font-weight: 900; letter-spacing: 0.1em; line-height: 1.3;
+      .marquee:hover .marquee__track { animation-play-state: paused; }
+      .marquee__track li { flex: none; display: grid; place-items: center; height: 70px; padding: 0 clamp(26px, 3.4vw, 46px); }
+      .marquee__track img { display: block; max-width: none; opacity: 0.86; }
+      @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .marquee { -webkit-mask-image: none; mask-image: none; }
+        .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 18px; }
+        .marquee__track li[aria-hidden="true"] { display: none; }
       }
-      .clients img { max-height: 46px; max-width: 78%; width: auto; filter: grayscale(1) brightness(0) invert(1); opacity: 0.9; }
 
       .entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
       .entry {
@@ -875,8 +934,9 @@ const works = [
 
       @media (max-width: 900px) {
         .entries { grid-template-columns: 1fr; }
-        .clients ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .clients li { min-height: 74px; font-size: 0.66rem; }
+        .marquee__track { animation-duration: 40s; }
+        .marquee__track li { height: 60px; padding: 0 22px; }
+        .marquee__track img { transform: scale(0.86); }
         .feature { margin-right: var(--pad); }
         .mobile-cta {
           position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -948,11 +1008,15 @@ const works = [
 
       <section class="clients" aria-label="Clients">
         <span class="label">Ils m’ont fait confiance</span>
-        <ul>
-          {clients.map((c) => (
-            <li>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : c.name}</li>
-          ))}
-        </ul>
+        <div class="marquee">
+          <ul class="marquee__track">
+            {[0, 1].map((copy) => clients.map((c) => (
+              <li aria-hidden={copy === 1 ? 'true' : undefined}>
+                <img src={c.logo} alt={copy === 0 ? c.name : ''} width={c.w} height={c.h} loading="lazy" decoding="async" />
+              </li>
+            )))}
+          </ul>
+        </div>
       </section>
 
       <section class="section section--paper" aria-label="Pour qui">
