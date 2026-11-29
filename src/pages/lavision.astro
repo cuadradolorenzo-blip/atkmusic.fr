@@ -3,8 +3,8 @@
 // Interrupteurs : passer à true quand le fichier est dans public/media/vision/
 // ------------------------------------------------------------------
 const hasShowreel = false;   // videos/showreel-2026.mp4 + posters/showreel-2026.jpg
-const hasPapaCroque = false; // videos/project-papa-croque-{teaser,interview,capsule}.mp4
-const hasConte = false;      // videos/project-conte-teaser.mp4 + posters/project-conte-teaser.jpg
+const hasPapaCroque = true;  // videos/project-papa-croque-{teaser,interview,capsule}.mp4
+const hasConte = true;       // videos/project-conte-teaser.mp4 + posters/project-conte-teaser.jpg
 const googleReviewsUrl = ''; // lien de la fiche Google quand elle existe
 
 const phoneDisplay = '07 50 63 63 18';
@@ -29,12 +29,23 @@ const works = [
     slug: 'papa-croque-teaser', tag: 'Commerces', title: 'Papa Croque',
     meta: 'Un tournage · trois vidéos livrées',
     text: 'Teaser, interview et capsule pour un snack de Forcalqueiret.',
+    full: true,
     variants: [
       { label: 'Teaser', slug: 'papa-croque-teaser' },
       { label: 'Interview', slug: 'papa-croque-interview' },
       { label: 'Capsule', slug: 'papa-croque-capsule' },
     ],
   }] : []),
+  {
+    slug: 'anne-carrere-1', tag: 'Musique', title: 'Anne Carrère',
+    meta: 'Tournage · montage · contenus réseaux',
+    text: 'Vidéos courtes tirées du spectacle, pour Oregon Productions.',
+    full: true,
+    variants: [
+      { label: 'Extrait 1', slug: 'anne-carrere-1' },
+      { label: 'Extrait 2', slug: 'anne-carrere-2' },
+    ],
+  },
   {
     slug: 'sushi-pearl', tag: 'Commerces', title: 'Sushi Pearl',
     meta: 'Tournage · montage · format vertical',
@@ -54,8 +65,8 @@ const works = [
     href: 'https://www.instagram.com/reel/DRg46KGDMKS/?igsh=MW11dGxwMXQ0cjdxNg==',
   },
   {
-    slug: 'tattoo-recruit', tag: 'Commerces', title: 'Studio tattoo',
-    meta: 'Concept · tournage · montage',
+    slug: 'tattoo-recruit', tag: 'Commerces', title: 'Atelier Tekniika',
+    meta: 'Recrutement · concept · tournage · montage',
     text: 'Format court conçu pour présenter le studio et attirer un nouveau profil.',
     href: 'https://www.instagram.com/reel/DXPECgYtlQ4/?igsh=czQ5enl1djk4bnY3',
   },
@@ -833,6 +844,20 @@ const works = [
 
       .mobile-cta { display: none; }
 
+      button.media-link { padding: 0; border: 0; background: none; font: inherit; text-transform: inherit; }
+      .media-play::after { content: "Voir avec le son ▶"; opacity: 1; transform: none; }
+      .player {
+        padding: 0; border: 1px solid var(--line); background: #000; color: var(--ink);
+        max-width: min(92vw, 1100px); max-height: 92vh; overflow: hidden;
+      }
+      .player::backdrop { background: rgba(0,0,0,0.86); }
+      .player video { display: block; max-width: min(92vw, 1100px); max-height: calc(92vh - 44px); width: auto; height: auto; }
+      .player__close {
+        display: block; width: 100%; height: 44px; border: 0; border-bottom: 1px solid var(--line);
+        background: #0b0b0b; color: var(--ink); cursor: pointer; text-align: right; padding: 0 16px;
+        font-size: 0.66rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+      }
+
       @media (max-width: 900px) {
         .clients, .entries { grid-template-columns: 1fr; }
         .feature { margin-right: var(--pad); }
@@ -965,9 +990,11 @@ const works = [
                     </video>
                   </a>
                 ) : (
-                  <video class="media-video" autoplay muted loop playsinline preload="metadata" poster={`/media/vision/posters/${w.file}.jpg`} data-lazy-video data-switch-target={w.variants ? w.slug : undefined}>
-                    <source src={`/media/vision/videos/${w.file}.mp4`} type="video/mp4" />
-                  </video>
+                  <button class="media-link media-play" type="button" data-full={w.full ? `/media/vision/videos/full-${w.slug}.mp4` : undefined} data-switch-target={w.variants ? w.slug : undefined} aria-label={`Lire la vidéo ${w.title} avec le son`}>
+                    <video class="media-video" autoplay muted loop playsinline preload="metadata" poster={`/media/vision/posters/${w.file}.jpg`} data-lazy-video>
+                      <source src={`/media/vision/videos/${w.file}.mp4`} type="video/mp4" />
+                    </video>
+                  </button>
                 )}
               </div>
               <div class="work-title">
@@ -982,7 +1009,7 @@ const works = [
               {w.variants && (
                 <div class="work-switch" data-switch-for={w.slug}>
                   {w.variants.map((v, j) => (
-                    <button type="button" aria-pressed={j === 0 ? 'true' : 'false'} data-video={`/media/vision/videos/project-${v.slug}.mp4`} data-poster={`/media/vision/posters/project-${v.slug}.jpg`}>{v.label}</button>
+                    <button type="button" aria-pressed={j === 0 ? 'true' : 'false'} data-video={`/media/vision/videos/project-${v.slug}.mp4`} data-full={`/media/vision/videos/full-${v.slug}.mp4`} data-poster={`/media/vision/posters/project-${v.slug}.jpg`}>{v.label}</button>
                   ))}
                 </div>
               )}
@@ -992,9 +1019,11 @@ const works = [
         {hasConte && (
           <article class="feature">
             <div class="feature__media">
-              <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-conte-teaser.jpg" data-lazy-video>
-                <source src="/media/vision/videos/project-conte-teaser.mp4" type="video/mp4" />
-              </video>
+              <button class="media-link media-play" type="button" data-full="/media/vision/videos/full-conte-teaser.mp4" aria-label="Lire le teaser du conte avec le son">
+                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-conte-teaser.jpg" data-lazy-video>
+                  <source src="/media/vision/videos/project-conte-teaser.mp4" type="video/mp4" />
+                </video>
+              </button>
             </div>
             <div class="work-title">
               <span>{String(works.length + 1).padStart(2, '0')}</span>
@@ -1177,6 +1206,11 @@ const works = [
       </footer>
     </main>
 
+    <dialog class="player" data-player aria-label="Lecteur vidéo">
+      <button class="player__close" type="button" data-player-close>Fermer ✕</button>
+      <video controls playsinline preload="none"></video>
+    </dialog>
+
     <div class="mobile-cta" aria-label="Contact rapide">
       <a class="btn btn--accent" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn" href="#contact">Écrire</a>
@@ -1226,11 +1260,13 @@ const works = [
 
       // Projets à plusieurs vidéos (Papa Croque)
       document.querySelectorAll('[data-switch-for]').forEach((group) => {
-        const target = document.querySelector(`video[data-switch-target="${group.dataset.switchFor}"]`);
+        const holder = document.querySelector(`[data-switch-target="${group.dataset.switchFor}"]`);
+        const target = holder && holder.querySelector('video');
         if (!target) return;
         group.querySelectorAll('button').forEach((btn) => {
           btn.addEventListener('click', () => {
             group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            holder.dataset.full = btn.dataset.full;
             target.poster = btn.dataset.poster;
             target.querySelector('source').src = btn.dataset.video;
             target.load();
@@ -1238,6 +1274,24 @@ const works = [
           });
         });
       });
+
+      // Lecteur plein écran avec le son
+      const player = document.querySelector('[data-player]');
+      if (player && typeof player.showModal === 'function') {
+        const playerVideo = player.querySelector('video');
+        const closePlayer = () => { playerVideo.pause(); playerVideo.removeAttribute('src'); playerVideo.load(); if (player.open) player.close(); };
+        document.querySelectorAll('.media-play').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!btn.dataset.full) return;
+            playerVideo.src = btn.dataset.full;
+            player.showModal();
+            playerVideo.play().catch(() => {});
+          });
+        });
+        player.querySelector('[data-player-close]').addEventListener('click', closePlayer);
+        player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
+        player.addEventListener('close', () => { playerVideo.pause(); });
+      }
     </script>
   </body>
 </html>
