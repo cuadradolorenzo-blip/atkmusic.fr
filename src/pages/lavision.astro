@@ -10,7 +10,7 @@ const googleReviewsUrl = ''; // lien de la fiche Google quand elle existe
 const phoneDisplay = '07 50 63 63 18';
 const phoneIntl = '33750636318';
 const whatsapp = `https://wa.me/${phoneIntl}`;
-const jsonLd = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ATKAMA", "alternateName": "ATK Music", "description": "Studio vidéo dans le Var : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes.", "url": "https://atkmusic.fr/lavision/", "image": "https://atkmusic.fr/images/lavision-og.jpg", "telephone": "+33750636318", "email": "contact@atkmusic.fr", "founder": {"@type": "Person", "name": "Lorenzo Cuadrado"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Var"}, {"@type": "AdministrativeArea", "name": "Provence-Alpes-Côte d'Azur"}], "address": {"@type": "PostalAddress", "addressRegion": "Var", "addressCountry": "FR"}, "sameAs": ["https://instagram.com/at_kama"], "knowsAbout": ["Vidéo", "Montage vidéo", "Tournage", "Prise de son", "Contenus pour les réseaux sociaux"]};
+const jsonLd = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ATK Music", "description": "Studio vidéo dans le Var : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes.", "url": "https://atkmusic.fr/lavision/", "image": "https://atkmusic.fr/images/lavision-og.jpg", "telephone": "+33750636318", "email": "contact@atkmusic.fr", "founder": {"@type": "Person", "name": "Lorenzo Cuadrado", "alternateName": "ATKAMA"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Var"}, {"@type": "AdministrativeArea", "name": "Provence-Alpes-Côte d'Azur"}], "address": {"@type": "PostalAddress", "addressRegion": "Var", "addressCountry": "FR"}, "sameAs": ["https://instagram.com/at_kama"], "knowsAbout": ["Vidéo", "Montage vidéo", "Tournage", "Prise de son", "Contenus pour les réseaux sociaux"]};
 const instagram = 'https://instagram.com/at_kama';
 
 // Logos : PNG blancs sur fond transparent, dans public/media/vision/logos/ (w et h = taille d'affichage).
@@ -140,17 +140,17 @@ const works = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ATKAMA — Vidéaste dans le Var | Tournage, montage & son</title>
+    <title>ATK Music — Vidéaste dans le Var | Tournage, montage & son</title>
     <meta
       name="description"
-      content="ATKAMA, vidéaste dans le Var : studio vidéo fondé par Lorenzo Cuadrado. Tournage, montage et son pour les commerces, les associations, les collectivités et les artistes."
+      content="ATK Music, vidéaste dans le Var : le studio vidéo de Lorenzo Cuadrado (ATKAMA). Tournage, montage et son pour les commerces, les associations, les collectivités et les artistes."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://atkmusic.fr/lavision/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="ATKAMA" />
-    <meta property="og:title" content="ATKAMA — Vidéaste dans le Var" />
+    <meta property="og:site_name" content="ATK Music" />
+    <meta property="og:title" content="ATK Music — Vidéaste dans le Var" />
     <meta property="og:description" content="Tournage, montage et son pour les commerces, les associations, les collectivités et les artistes." />
     <meta property="og:url" content="https://atkmusic.fr/lavision/" />
     <meta property="og:image" content="https://atkmusic.fr/images/lavision-og.jpg" />
@@ -962,7 +962,7 @@ const works = [
           <a href="#services">Services</a>
           <a href="#about">À propos</a>
         </div>
-        <a class="nav__brand" href="/lavision/" aria-label="ATKAMA">ATK</a>
+        <a class="nav__brand" href="/lavision/" aria-label="ATK Music">ATK</a>
         <div class="nav__links">
           <a href={instagram} target="_blank" rel="noopener">Instagram</a>
           <a href="#contact">Contact</a>
@@ -972,7 +972,7 @@ const works = [
       <section class={hasShowreel ? 'hero hero--wide' : 'hero'} aria-label="Introduction">
         <div class="hero__copy">
           <div>
-            <span class="kicker">ATKAMA · studio vidéo dans le Var</span>
+            <span class="kicker">ATK Music · studio vidéo dans le Var</span>
             <h1><span>Des images</span> <span>qui donnent</span> <span>envie</span></h1>
           </div>
           <div class="hero__bottom">
@@ -1005,7 +1005,7 @@ const works = [
           )}
           <div class="hero__caption">
             <span>{hasShowreel ? 'Showreel 2026' : 'Kobalt Tattoo — vidéo / direction visuelle'}</span>
-            <span>ATKAMA © 2026</span>
+            <span>ATK Music © 2026</span>
           </div>
         </div>
       </section>
@@ -1225,11 +1225,11 @@ const works = [
         </div>
         <div class="about-grid">
           <div class="portrait" aria-label="Portrait">
-            <img class="media-image" src="/media/vision/images/about.jpg" alt="Lorenzo Cuadrado, fondateur d’ATKAMA" loading="lazy" />
+            <img class="media-image" src="/media/vision/images/about.jpg" alt="Lorenzo Cuadrado, alias ATKAMA" loading="lazy" />
           </div>
           <div class="about-copy">
             <p class="body-text">
-              ATKAMA est un studio vidéo fondé par Lorenzo Cuadrado, vidéaste et monteur dans le Var.<br /><br />
+              ATK Music est le studio vidéo de Lorenzo Cuadrado, alias ATKAMA, vidéaste et monteur dans le Var.<br /><br />
               Mon travail commence avant le montage : comprendre ce qu’on veut faire ressentir.
               Je cherche le rythme, le détail et la bonne manière de raconter pour rendre une vidéo plus claire,
               plus humaine et plus mémorable, en pensant aussi à la manière dont elle sera regardée.
@@ -1266,7 +1266,7 @@ const works = [
             </div>
           </div>
           <form class="contact-card form" action="https://formsubmit.co/contact@atkmusic.fr" method="POST">
-            <input type="hidden" name="_subject" value="Nouvelle demande — ATKAMA" />
+            <input type="hidden" name="_subject" value="Nouvelle demande — ATK Music" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_next" value="https://atkmusic.fr/lavision/?message=envoye" />
@@ -1290,7 +1290,7 @@ const works = [
       </section>
 
       <footer class="footer">
-        <span>ATKAMA · studio vidéo dans le Var — ATK Music</span>
+        <span>ATK Music · studio vidéo dans le Var</span>
         <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span>
       </footer>
     </main>
