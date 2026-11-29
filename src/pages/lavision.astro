@@ -10,6 +10,7 @@ const googleReviewsUrl = ''; // lien de la fiche Google quand elle existe
 const phoneDisplay = '07 50 63 63 18';
 const phoneIntl = '33750636318';
 const whatsapp = `https://wa.me/${phoneIntl}`;
+const jsonLd = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "La Vision", "alternateName": "ATK Music", "description": "Studio vidéo dans le Var : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes.", "url": "https://atkmusic.fr/lavision/", "image": "https://atkmusic.fr/images/lavision-og.jpg", "telephone": "+33750636318", "email": "contact@atkmusic.fr", "founder": {"@type": "Person", "name": "Lorenzo Cuadrado", "alternateName": "ATKAMA"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Var"}, {"@type": "AdministrativeArea", "name": "Provence-Alpes-Côte d'Azur"}], "address": {"@type": "PostalAddress", "addressRegion": "Var", "addressCountry": "FR"}, "sameAs": ["https://instagram.com/at_kama"], "knowsAbout": ["Vidéo", "Montage vidéo", "Tournage", "Prise de son", "Contenus pour les réseaux sociaux"]};
 const instagram = 'https://instagram.com/at_kama';
 
 // Mettre logo: '/media/vision/logos/xxx.svg' pour afficher un logo à la place du nom.
@@ -84,12 +85,24 @@ const works = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>La Vision — Studio vidéo dans le Var | Tournage, montage & son</title>
+    <title>Vidéaste dans le Var — La Vision | Tournage, montage & son</title>
     <meta
       name="description"
-      content="La Vision, studio vidéo dans le Var fondé par Lorenzo Cuadrado (ATKAMA) : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes."
+      content="Vidéaste dans le Var : La Vision, studio vidéo fondé par Lorenzo Cuadrado. Tournage, montage et son pour les commerces, les associations, les collectivités et les artistes."
     />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://atkmusic.fr/lavision/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="La Vision" />
+    <meta property="og:title" content="Vidéaste dans le Var — La Vision" />
+    <meta property="og:description" content="Tournage, montage et son pour les commerces, les associations, les collectivités et les artistes." />
+    <meta property="og:url" content="https://atkmusic.fr/lavision/" />
+    <meta property="og:image" content="https://atkmusic.fr/images/lavision-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1156,6 +1169,9 @@ const works = [
               On peut partir d'une simple idée et tout produire, ou de rushs déjà existants.
               Tournage, narration, montage, son et déclinaisons : le projet s'adapte à ce dont vous avez réellement besoin.
             </p>
+            <p class="body-text">
+              Basé dans le Var, je me déplace à Toulon, Brignoles, Hyères et dans toute la région.
+            </p>
           </div>
         </div>
       </section>
@@ -1205,6 +1221,7 @@ const works = [
 
       <footer class="footer">
         <span>La Vision · studio vidéo dans le Var — ATK Music</span>
+        <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></span>
       </footer>
     </main>
 
