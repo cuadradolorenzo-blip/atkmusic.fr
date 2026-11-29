@@ -1,4 +1,71 @@
 ---
+// ------------------------------------------------------------------
+// Interrupteurs : passer à true quand le fichier est dans public/media/vision/
+// ------------------------------------------------------------------
+const hasShowreel = false;   // videos/showreel-2026.mp4 + posters/showreel-2026.jpg
+const hasPapaCroque = false; // videos/project-papa-croque-{teaser,interview,capsule}.mp4
+const hasConte = false;      // videos/project-conte-teaser.mp4 + posters/project-conte-teaser.jpg
+const googleReviewsUrl = ''; // lien de la fiche Google quand elle existe
+
+const phoneDisplay = '07 50 63 63 18';
+const phoneIntl = '33750636318';
+const whatsapp = `https://wa.me/${phoneIntl}`;
+const instagram = 'https://instagram.com/at_kama';
+
+// Mettre logo: '/media/vision/logos/xxx.svg' pour afficher un logo à la place du nom.
+const clients = [
+  { name: 'Oregon Productions', logo: '' },
+  { name: 'Guide Sainte-Baume', logo: '' },
+  { name: 'Arts...Monie éditions', logo: '' },
+  { name: 'Papa Croque', logo: '' },
+  { name: 'Sushi Pearl', logo: '' },
+  { name: 'Kobalt Tattoo', logo: '' },
+  { name: 'Atelier Tekniika', logo: '' },
+  { name: 'École de la 2e chance du Var', logo: '' },
+];
+
+const works = [
+  ...(hasPapaCroque ? [{
+    slug: 'papa-croque-teaser', tag: 'Commerces', title: 'Papa Croque',
+    meta: 'Un tournage · trois vidéos livrées',
+    text: 'Teaser, interview et capsule pour un snack de Forcalqueiret.',
+    variants: [
+      { label: 'Teaser', slug: 'papa-croque-teaser' },
+      { label: 'Interview', slug: 'papa-croque-interview' },
+      { label: 'Capsule', slug: 'papa-croque-capsule' },
+    ],
+  }] : []),
+  {
+    slug: 'sushi-pearl', tag: 'Commerces', title: 'Sushi Pearl',
+    meta: 'Tournage · montage · format vertical',
+    text: 'Mise en valeur du lieu, de l’ambiance et de l’expérience client.',
+    href: 'https://www.instagram.com/reel/DTxPnsLjxxt/?igsh=bHRlMm9leXhiMWcz',
+  },
+  ...(hasShowreel ? [{
+    file: 'hero-kobalt', tag: 'Commerces', title: 'Kobalt Tattoo',
+    meta: 'Tournage · montage · direction visuelle',
+    text: 'Vidéo de présentation du studio de tatouage.',
+    href: 'https://www.instagram.com/reel/DUnRTR0CDAz/?igsh=M3J5YXF1Y2QzNGVm',
+  }] : []),
+  {
+    slug: 'graffiti', tag: 'Artistes', title: 'Markos Lockos',
+    meta: 'Tournage · montage · portrait d’artiste',
+    text: 'Présenter un univers visuel, une pratique et une atmosphère en quelques secondes.',
+    href: 'https://www.instagram.com/reel/DRg46KGDMKS/?igsh=MW11dGxwMXQ0cjdxNg==',
+  },
+  {
+    slug: 'tattoo-recruit', tag: 'Commerces', title: 'Studio tattoo',
+    meta: 'Concept · tournage · montage',
+    text: 'Format court conçu pour présenter le studio et attirer un nouveau profil.',
+    href: 'https://www.instagram.com/reel/DXPECgYtlQ4/?igsh=czQ5enl1djk4bnY3',
+  },
+  {
+    slug: 'music-text', tag: 'Musique', title: 'Format musique',
+    meta: 'Concept · montage · rythme social',
+    text: 'Transformer une idée musicale en contenu court, compréhensible et partageable.',
+    href: 'https://vm.tiktok.com/ZGdxkVc3R/',
+  },
+].map((w) => ({ ...w, file: w.file ?? `project-${w.slug}` }));
 ---
 
 <!doctype html>
@@ -6,10 +73,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>La Vision | ATK Music — Tournage, montage & formats courts</title>
+    <title>La Vision — Studio vidéo dans le Var | Tournage, montage & son</title>
     <meta
       name="description"
-      content="La Vision — tournage, montage vidéo et formats courts pour entreprises, indépendants, artistes et projets locaux."
+      content="La Vision, studio vidéo dans le Var fondé par Lorenzo Cuadrado (ATKAMA) : tournage, montage et son pour les commerces, les associations, les collectivités et les artistes."
     />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +97,7 @@
         --line-dark: rgba(0, 0, 0, 0.18);
         --max: 1280px;
         --pad: clamp(18px, 3.3vw, 48px);
+        --accent: #a9d6f5;
       }
 
       * { box-sizing: border-box; }
@@ -689,87 +757,195 @@
         .service-item { grid-template-columns: 1fr; gap: 10px; }
         .footer { grid-template-columns: 1fr; }
       }
+
+      /* ---- Refonte nov. 2026 ---- */
+      .kicker { color: var(--accent); }
+      .btn--accent { background: var(--accent); color: #05080b; border-color: var(--accent); }
+      .nav a:hover, .contact-links a:hover, .entry__cta:hover { color: var(--accent); }
+      .stat strong { color: var(--accent); }
+
+      .hero--wide { grid-template-columns: 1fr; min-height: auto; }
+      .hero--wide .hero__copy { padding-bottom: clamp(28px, 4vw, 48px); }
+      .hero--wide .hero__media { border-left: 0; border-top: 1px solid var(--line); }
+      .hero--wide .poster { min-height: 0; aspect-ratio: 16 / 9; }
+      .hero--wide .media-video { filter: none; min-height: 0; }
+      .hero--wide .poster::after { display: none; }
+
+      .sound-btn {
+        position: absolute; right: 14px; bottom: 14px; z-index: 4;
+        padding: 9px 12px; border: 1px solid rgba(255,255,255,0.3);
+        background: rgba(0,0,0,0.55); color: var(--ink); cursor: pointer;
+        font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      .sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+      .clients {
+        display: grid; grid-template-columns: 180px minmax(0, 1fr);
+        gap: clamp(16px, 5vw, 72px); align-items: center;
+        padding: 26px var(--pad); border-bottom: 1px solid var(--line);
+      }
+      .clients ul {
+        margin: 0; padding: 0; list-style: none;
+        display: flex; flex-wrap: wrap; gap: 10px 26px;
+      }
+      .clients li {
+        font-family: "Archivo Black", Inter, sans-serif;
+        font-size: clamp(0.82rem, 1.25vw, 1.05rem); letter-spacing: -0.02em; color: #dcdcdc;
+      }
+      .clients img { height: 34px; width: auto; filter: grayscale(1) brightness(1.6); opacity: 0.85; }
+
+      .entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .entry {
+        display: flex; flex-direction: column; gap: 18px;
+        padding: clamp(22px, 2.6vw, 34px); border: 1px solid var(--line-dark);
+        background: #fff; scroll-margin-top: 24px;
+      }
+      .entry h3 {
+        margin: 0; font-family: "Archivo Black", Inter, sans-serif;
+        font-size: clamp(1.4rem, 2.2vw, 2.1rem); line-height: 0.95; letter-spacing: -0.06em;
+      }
+      .entry .body-text { opacity: 0.8; }
+      .entry ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+      .entry li {
+        padding: 7px 10px; border: 1px solid var(--line-dark);
+        font-size: 0.66rem; font-weight: 900; letter-spacing: 0.08em;
+      }
+      .entry__cta {
+        margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-dark);
+        font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em;
+      }
+
+      .work-tag { color: var(--accent); font-size: 0.62rem; letter-spacing: 0.12em; }
+      .work-switch { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 16px; }
+      .work-switch button {
+        padding: 6px 9px; border: 1px solid var(--line); background: transparent; color: var(--muted);
+        font-size: 0.6rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      }
+      .work-switch button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+      .feature { margin: 28px var(--pad) 0 0; border: 1px solid var(--line); background: #111; }
+      .feature__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+      .feature__media .media-video { filter: none; min-height: 0; }
+
+      .service-note { margin-top: 28px; }
+      .contact-links a.is-main { color: var(--ink); }
+      .contact-links a.is-main span:last-child { color: var(--accent); }
+
+      .mobile-cta { display: none; }
+
+      @media (max-width: 900px) {
+        .clients, .entries { grid-template-columns: 1fr; }
+        .feature { margin-right: var(--pad); }
+        .mobile-cta {
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+          padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+          background: rgba(5,5,5,0.92); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+        }
+        .mobile-cta .btn { width: 100%; }
+        .footer { padding-bottom: 96px; }
+      }
     </style>
   </head>
 
   <body>
     <main class="page">
-      <nav class="nav" aria-label="Navigation de la landing">
+      <nav class="nav" aria-label="Navigation">
         <div class="nav__links">
-          <a href="#about">À propos</a>
           <a href="#works">Projets</a>
           <a href="#services">Services</a>
+          <a href="#about">À propos</a>
         </div>
-        <a class="nav__brand" href="/lavision/" aria-label="La Vision ATK">ATK</a>
+        <a class="nav__brand" href="/lavision/" aria-label="La Vision">ATK</a>
         <div class="nav__links">
-          <a href="https://instagram.com/lavision.atk" target="_blank" rel="noopener">Instagram</a>
-          <a href="mailto:contact@atkmusic.fr">E-mail</a>
+          <a href={instagram} target="_blank" rel="noopener">Instagram</a>
+          <a href="#contact">Contact</a>
         </div>
       </nav>
 
-      <section class="hero" aria-label="Introduction">
+      <section class={hasShowreel ? 'hero hero--wide' : 'hero'} aria-label="Introduction">
         <div class="hero__copy">
           <div>
-            <span class="kicker">La Vision / vidéo · montage · création</span>
+            <span class="kicker">La Vision · studio vidéo dans le Var</span>
             <h1><span>Des images</span><span>qui donnent</span><span>envie</span></h1>
           </div>
           <div class="hero__bottom">
             <p class="lead">
-              Tournage, montage et formats courts pour entreprises, indépendants et artistes.
-              De l'idée aux contenus prêts à publier — ou directement à partir de vos rushs.
+              Tournage, montage et son pour les commerces, les associations et les artistes.
+              De l'idée aux vidéos prêtes à publier, ou directement à partir de vos rushs.
             </p>
             <div class="actions">
               <a class="btn btn--light" href="#works">Voir les projets</a>
-              <a class="btn" href="#contact">Contact</a>
+              <a class="btn btn--accent" href="#contact">Me contacter</a>
             </div>
           </div>
         </div>
         <div class="hero__media">
-          <div class="poster" aria-label="Vidéo principale Kobalt">
-            <a class="media-link" href="https://www.instagram.com/reel/DUnRTR0CDAz/?igsh=M3J5YXF1Y2QzNGVm" target="_blank" rel="noopener" aria-label="Voir le reel Kobalt Tattoo">
-              <video
-                class="media-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="/media/vision/posters/hero-kobalt.jpg"
-                data-lazy-video
-              >
-                <source src="/media/vision/videos/hero-kobalt.mp4" type="video/mp4" />
+          {hasShowreel ? (
+            <div class="poster" aria-label="Showreel 2026">
+              <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/showreel-2026.jpg" data-lazy-video data-showreel>
+                <source src="/media/vision/videos/showreel-2026.mp4" type="video/mp4" />
               </video>
-            </a>
-          </div>
+              <button class="sound-btn" type="button" data-sound-toggle aria-pressed="false">Activer le son</button>
+            </div>
+          ) : (
+            <div class="poster" aria-label="Vidéo principale Kobalt Tattoo">
+              <a class="media-link" href="https://www.instagram.com/reel/DUnRTR0CDAz/?igsh=M3J5YXF1Y2QzNGVm" target="_blank" rel="noopener" aria-label="Voir le reel Kobalt Tattoo">
+                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/hero-kobalt.jpg" data-lazy-video>
+                  <source src="/media/vision/videos/hero-kobalt.mp4" type="video/mp4" />
+                </video>
+              </a>
+            </div>
+          )}
           <div class="hero__caption">
-            <span>Kobalt — vidéo / direction visuelle</span>
-            <span>ATK Music © 2026</span>
+            <span>{hasShowreel ? 'Showreel 2026' : 'Kobalt Tattoo — vidéo / direction visuelle'}</span>
+            <span>La Vision © 2026</span>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section section--paper" aria-label="À propos">
+      <section class="clients" aria-label="Clients">
+        <span class="label">Ils m’ont fait confiance</span>
+        <ul>
+          {clients.map((c) => (
+            <li>{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" /> : c.name}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="section section--paper" aria-label="Pour qui">
         <div class="section__head">
-          <span class="label">01 / À propos</span>
-          <h2>Donner une forme claire aux idées, aux sons et aux images.</h2>
+          <span class="label">01 / Pour qui</span>
+          <h2>Trois façons de travailler ensemble.</h2>
         </div>
-        <div class="about-grid">
-          <div class="portrait" aria-label="Portrait ou image studio">
-            <img class="media-image" src="/media/vision/images/about.jpg" alt="Portrait / image de travail ATK Music" loading="lazy" />
-          </div>
-          <div class="about-copy">
+        <div class="entries">
+          <article class="entry" id="commerces">
+            <h3>Commerces & entreprises</h3>
             <p class="body-text">
-              Je m’appelle Lorenzo Cuadrado, je suis vidéaste et monteur dans le Var.<br /><br />
-              Mon travail commence avant le montage : comprendre ce qu’on veut faire ressentir.
-              Je cherche le rythme, le détail et la bonne manière de raconter pour rendre une vidéo plus claire,
-              plus humaine et plus mémorable, en pensant aussi à la manière dont elle sera regardée et consommée.
+              Montrer un lieu, un savoir-faire, une équipe. Des vidéos courtes pensées pour vos réseaux
+              et votre publicité locale, tournées sur place.
             </p>
-            <p class="manifest">UNE VRAIE PRÉSENCE POUR TON PROJET.</p>
+            <ul><li>Spot</li><li>Interview</li><li>Coulisses</li><li>Production régulière</li></ul>
+            <a class="entry__cta" href="#contact">Parler de votre activité →</a>
+          </article>
+          <article class="entry" id="structures">
+            <h3>Associations & collectivités</h3>
             <p class="body-text">
-              On peut partir d'une simple idée et tout produire, ou de rushs déjà existants.
-              Tournage, narration, découpage, montage, formats et déclinaisons : le projet s'adapte à ce dont tu as réellement besoin.
+              Raconter un projet, garder une trace, donner la parole. J’ai travaillé à l’École de la
+              deuxième chance du Var et j’ai l’habitude d’intervenir auprès de jeunes et de publics en insertion.
             </p>
-          </div>
+            <ul><li>Film de projet</li><li>Reportage</li><li>Contes et récits</li><li>Interviews</li></ul>
+            <a class="entry__cta" href="#contact">Parler de votre projet →</a>
+          </article>
+          <article class="entry" id="musique">
+            <h3>Musique & scène</h3>
+            <p class="body-text">
+              Le son fait partie du métier : prise de son, mixage et musique sont faits par la même
+              personne que l’image. Pour les artistes, les groupes et ceux qui les produisent.
+            </p>
+            <ul><li>Clip</li><li>Contenus réseaux</li><li>Coulisses</li><li>Mixage</li></ul>
+            <a class="entry__cta" href="#contact">Parler de votre musique →</a>
+          </article>
         </div>
       </section>
 
@@ -779,74 +955,67 @@
           <h2>Ce que j’ai produit.</h2>
         </div>
         <div class="works-row" aria-label="Galerie de projets">
-          <article class="work-card">
-            <div class="work-media">
-              <a class="media-link" href="https://www.instagram.com/reel/DTxPnsLjxxt/?igsh=bHRlMm9leXhiMWcz" target="_blank" rel="noopener" aria-label="Voir le reel Sushi Pearl">
-                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-sushi-pearl.jpg" data-lazy-video>
-                  <source src="/media/vision/videos/project-sushi-pearl.mp4" type="video/mp4" />
-                </video>
-              </a>
-            </div>
-            <div class="work-title"><span>01</span><span><strong>Sushi Pearl</strong><em>Tournage · montage · format vertical</em><small>Mise en valeur du lieu, de l’ambiance et de l’expérience client.</small></span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-media">
-              <a class="media-link" href="https://www.instagram.com/reel/DRg46KGDMKS/?igsh=MW11dGxwMXQ0cjdxNg==" target="_blank" rel="noopener" aria-label="Voir le reel Graffiti">
-                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-graffiti.jpg" data-lazy-video>
-                  <source src="/media/vision/videos/project-graffiti.mp4" type="video/mp4" />
-                </video>
-              </a>
-            </div>
-            <div class="work-title"><span>02</span><span><strong>Graffiti</strong><em>Tournage · montage · portrait d’artiste</em><small>Présenter un univers visuel, une pratique et une atmosphère en quelques secondes.</small></span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-media">
-              <a class="media-link" href="https://vm.tiktok.com/ZGdxkVc3R/" target="_blank" rel="noopener" aria-label="Voir le TikTok musique idée texte">
-                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-music-text.jpg" data-lazy-video>
-                  <source src="/media/vision/videos/project-music-text.mp4" type="video/mp4" />
-                </video>
-              </a>
-            </div>
-            <div class="work-title"><span>03</span><span><strong>Format musique</strong><em>Concept · montage · rythme social</em><small>Transformer une idée musicale en contenu court, compréhensible et partageable.</small></span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-media">
-              <a class="media-link" href="https://www.instagram.com/reel/DXPECgYtlQ4/?igsh=czQ5enl1djk4bnY3" target="_blank" rel="noopener" aria-label="Voir le reel Tattoo shop recrutement">
-                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-tattoo-recruit.jpg" data-lazy-video>
-                  <source src="/media/vision/videos/project-tattoo-recruit.mp4" type="video/mp4" />
-                </video>
-              </a>
-            </div>
-            <div class="work-title"><span>04</span><span><strong>Studio tattoo</strong><em>Concept · tournage · montage</em><small>Format court conçu pour présenter le studio et attirer un nouveau profil.</small></span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-media">
-              <a class="media-link" href="https://www.instagram.com/reel/DYNBgWqMoh2/?igsh=Ym8yeDk0cGxmcWtr" target="_blank" rel="noopener" aria-label="Voir le reel Défi short">
-                <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-defi.jpg" data-lazy-video>
-                  <source src="/media/vision/videos/project-defi.mp4" type="video/mp4" />
-                </video>
-              </a>
-            </div>
-            <div class="work-title"><span>05</span><span><strong>Défi court</strong><em>Montage · accroche · dynamique</em><small>Un format rapide pensé pour capter l’attention et garder le rythme jusqu’à la fin.</small></span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-media">
-              <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-download.jpg" data-lazy-video>
-                <source src="/media/vision/videos/project-download.mp4" type="video/mp4" />
+          {works.map((w, i) => (
+            <article class="work-card">
+              <div class="work-media">
+                {w.href ? (
+                  <a class="media-link" href={w.href} target="_blank" rel="noopener" aria-label={`Voir la vidéo ${w.title}`}>
+                    <video class="media-video" autoplay muted loop playsinline preload="metadata" poster={`/media/vision/posters/${w.file}.jpg`} data-lazy-video>
+                      <source src={`/media/vision/videos/${w.file}.mp4`} type="video/mp4" />
+                    </video>
+                  </a>
+                ) : (
+                  <video class="media-video" autoplay muted loop playsinline preload="metadata" poster={`/media/vision/posters/${w.file}.jpg`} data-lazy-video data-switch-target={w.variants ? w.slug : undefined}>
+                    <source src={`/media/vision/videos/${w.file}.mp4`} type="video/mp4" />
+                  </video>
+                )}
+              </div>
+              <div class="work-title">
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span class="work-tag">{w.tag}</span>
+                  <strong>{w.title}</strong>
+                  <em>{w.meta}</em>
+                  <small>{w.text}</small>
+                </span>
+              </div>
+              {w.variants && (
+                <div class="work-switch" data-switch-for={w.slug}>
+                  {w.variants.map((v, j) => (
+                    <button type="button" aria-pressed={j === 0 ? 'true' : 'false'} data-video={`/media/vision/videos/project-${v.slug}.mp4`} data-poster={`/media/vision/posters/project-${v.slug}.jpg`}>{v.label}</button>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+        {hasConte && (
+          <article class="feature">
+            <div class="feature__media">
+              <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/project-conte-teaser.jpg" data-lazy-video>
+                <source src="/media/vision/videos/project-conte-teaser.mp4" type="video/mp4" />
               </video>
             </div>
-            <div class="work-title"><span>06</span><span><strong>Montage social</strong><em>Dérushage · coupe · sous-titres</em><small>À partir de rushs existants, créer une vidéo claire, montée et prête à publier.</small></span></div>
+            <div class="work-title">
+              <span>{String(works.length + 1).padStart(2, '0')}</span>
+              <span>
+                <span class="work-tag">Structures</span>
+                <strong>Contes au-delà de la forêt</strong>
+                <em>Réalisation · tournage · montage · son</em>
+                <small>Teaser du premier conte, une commande du Guide Sainte-Baume.</small>
+              </span>
+            </div>
           </article>
-        </div>
+        )}
       </section>
 
-      <section class="section" aria-label="Résultats et accompagnement contenu">
+      <section class="section" aria-label="Résultats">
         <div class="section__head">
           <span class="label">03 / Résultats</span>
           <div>
-            <h2>Créer, mais aussi faire vivre le contenu.</h2>
+            <h2>Des vidéos pensées pour être regardées.</h2>
             <p class="body-text results-intro" style="margin-top: 24px;">
-              Je peux aussi accompagner la publication dans la durée : réflexion sur les formats, création des contenus, rédaction des descriptions et programmation des posts, avec une approche qui évolue selon les résultats.
+              Je connais les codes des réseaux parce que je les pratique. Deux exemples chiffrés.
             </p>
           </div>
         </div>
@@ -854,7 +1023,7 @@
           <article class="result-card">
             <div class="result-card__head">
               <h3>Atelier Tekniika</h3>
-              <p class="result-card__meta">Instagram · Accompagnement mensuel</p>
+              <p class="result-card__meta">Instagram · Production régulière</p>
             </div>
             <div class="result-stats" aria-label="Statistiques Atelier Tekniika">
               <div class="stat"><strong>+1,1 M</strong><span>de vues</span></div>
@@ -863,14 +1032,14 @@
               <div class="stat"><strong>+608</strong><span>nouveaux abonnés</span></div>
             </div>
             <p class="body-text">
-              Création et gestion régulière des contenus Instagram de l’atelier : réflexion sur les formats, tournage, montage, rédaction et programmation des publications.
+              Création régulière des contenus Instagram de l’atelier : réflexion sur les formats, tournage et montage.
             </p>
             <p class="result-source">Janvier → juillet 2026 · Comparaison de portée avec la même période en 2025 · Données Meta Business Suite</p>
           </article>
           <article class="result-card">
             <div class="result-card__head">
               <h3>ATK Music</h3>
-              <p class="result-card__meta">TikTok · Création & stratégie de contenu</p>
+              <p class="result-card__meta">TikTok · Compte personnel autour du son</p>
             </div>
             <div class="result-stats" aria-label="Statistiques ATK Music TikTok">
               <div class="stat"><strong>1,8 M</strong><span>de vues</span></div>
@@ -892,44 +1061,70 @@
           <h2>Prestations vidéo.</h2>
         </div>
         <div class="services-grid">
-          <div class="services-media" aria-label="Vidéo process / montage">
+          <div class="services-media" aria-label="Vidéo de tournage">
             <video class="media-video" autoplay muted loop playsinline preload="metadata" poster="/media/vision/posters/services-graffiti.jpg" data-lazy-video>
               <source src="/media/vision/videos/services-graffiti.mp4" type="video/mp4" />
             </video>
           </div>
-          <div class="service-list">
-            <article class="service-item">
-              <span class="num">01</span>
-              <div>
-                <h3>Création de contenu vidéo</h3>
-                <p class="price">À partir de 350 €</p>
-                <p class="body-text">Tournage léger, montage et livraison de plusieurs contenus prêts à publier. Idéal pour montrer un lieu, une activité, une offre ou une ambiance sans monter une grosse production.</p>
-              </div>
-            </article>
-            <article class="service-item">
-              <span class="num">02</span>
-              <div>
-                <h3>Montage vidéo</h3>
-                <p class="price">Tarif selon le projet</p>
-                <p class="body-text">Pour rushs existants, podcasts, clips, formats courts ou contenus à distance. Le tarif dépend du volume de rushs, du dérushage, de la durée finale et du niveau de montage attendu.</p>
-              </div>
-            </article>
-            <article class="service-item">
-              <span class="num">03</span>
-              <div>
-                <h3>Production de contenu mensuelle</h3>
-                <p class="price">À partir de 700 € / mois</p>
-                <p class="body-text">Un accompagnement régulier pour ne plus avoir à improviser ses contenus. On définit les formats du mois, je les tourne et les monte, puis je peux prendre en charge la rédaction des descriptions et la programmation des publications. Les contenus évoluent ensuite selon les résultats observés.</p>
-              </div>
-            </article>
-            <article class="service-item">
-              <span class="num">04</span>
-              <div>
-                <h3>Projet sur mesure</h3>
-                <p class="price">Devis selon les besoins</p>
-                <p class="body-text">Clip, campagne, lancement, direction visuelle d'un projet ou demande spécifique. On part de l'objectif, puis on construit le bon format.</p>
-              </div>
-            </article>
+          <div>
+            <div class="service-list">
+              <article class="service-item">
+                <span class="num">01</span>
+                <div>
+                  <h3>Vidéos pour vos réseaux</h3>
+                  <p class="body-text">Un tournage léger, plusieurs vidéos livrées prêtes à publier. Idéal pour montrer un lieu, une activité, une offre ou une ambiance sans monter une grosse production.</p>
+                </div>
+              </article>
+              <article class="service-item">
+                <span class="num">02</span>
+                <div>
+                  <h3>Production régulière</h3>
+                  <p class="body-text">Un tournage par mois et des vidéos livrées prêtes à publier, pour ne plus improviser vos contenus. On définit les formats ensemble, je les tourne et je les monte.</p>
+                </div>
+              </article>
+              <article class="service-item">
+                <span class="num">03</span>
+                <div>
+                  <h3>Interviews & films</h3>
+                  <p class="body-text">Portrait, témoignage, film de projet, conte ou documentaire court. On part de ce que vous voulez faire comprendre, puis on construit le bon format.</p>
+                </div>
+              </article>
+              <article class="service-item">
+                <span class="num">04</span>
+                <div>
+                  <h3>Montage seul</h3>
+                  <p class="body-text">À partir de vos rushs, à distance : podcasts, clips, formats courts. Dérushage, coupe, rythme, sous-titres et son.</p>
+                </div>
+              </article>
+            </div>
+            <p class="body-text service-note">
+              Chaque projet fait l’objet d’un devis. Selon le projet, je m’entoure de cadreurs et de techniciens.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section section--paper" aria-label="À propos">
+        <div class="section__head">
+          <span class="label">05 / À propos</span>
+          <h2>Donner une forme claire aux idées, aux sons et aux images.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="portrait" aria-label="Portrait">
+            <img class="media-image" src="/media/vision/images/about.jpg" alt="Lorenzo Cuadrado, fondateur de La Vision" loading="lazy" />
+          </div>
+          <div class="about-copy">
+            <p class="body-text">
+              La Vision est un studio vidéo fondé par Lorenzo Cuadrado (ATKAMA), vidéaste et monteur dans le Var.<br /><br />
+              Mon travail commence avant le montage : comprendre ce qu’on veut faire ressentir.
+              Je cherche le rythme, le détail et la bonne manière de raconter pour rendre une vidéo plus claire,
+              plus humaine et plus mémorable, en pensant aussi à la manière dont elle sera regardée.
+            </p>
+            <p class="manifest">UNE VRAIE PRÉSENCE POUR VOTRE PROJET.</p>
+            <p class="body-text">
+              On peut partir d'une simple idée et tout produire, ou de rushs déjà existants.
+              Tournage, narration, montage, son et déclinaisons : le projet s'adapte à ce dont vous avez réellement besoin.
+            </p>
           </div>
         </div>
       </section>
@@ -937,46 +1132,56 @@
       <section id="contact" class="section" aria-label="Contact">
         <div class="contact-grid">
           <div class="contact-card">
-            <span class="label">05 / Contact</span>
-            <h2>Un projet vidéo ou besoin de contenu régulier ? Parlons-en.</h2>
+            <span class="label">06 / Contact</span>
+            <h2>Un projet vidéo ? Parlons-en.</h2>
             <p class="body-text" style="margin-top: 24px;">
-              Parle-moi simplement de ton activité ou de ton projet, de ce que tu aimerais montrer
+              Parlez-moi simplement de votre activité ou de votre projet, de ce que vous aimeriez montrer
               et de l'endroit où la vidéo sera diffusée. Si l'idée n'est pas encore claire, on la construit ensemble.
             </p>
             <div class="contact-links">
+              <a class="is-main" href={whatsapp} target="_blank" rel="noopener"><span>WhatsApp</span><span>{phoneDisplay}</span></a>
+              <a href={`tel:+${phoneIntl}`}><span>Téléphone</span><span>{phoneDisplay}</span></a>
               <a href="mailto:contact@atkmusic.fr"><span>E-mail</span><span>contact@atkmusic.fr</span></a>
-              <a href="https://instagram.com/lavision.atk" target="_blank" rel="noopener"><span>Instagram</span><span>@lavision.atk</span></a>
+              <a href={instagram} target="_blank" rel="noopener"><span>Instagram</span><span>@at_kama</span></a>
+              {googleReviewsUrl && (
+                <a href={googleReviewsUrl} target="_blank" rel="noopener"><span>Avis clients</span><span>Voir sur Google ↗</span></a>
+              )}
             </div>
           </div>
           <form class="contact-card form" action="https://formsubmit.co/contact@atkmusic.fr" method="POST">
-            <input type="hidden" name="_subject" value="Nouvelle demande — La Vision ATK Music" />
+            <input type="hidden" name="_subject" value="Nouvelle demande — La Vision" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_next" value="https://atkmusic.fr/lavision/?message=envoye" />
             <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honey-field" />
             <div class="field">
               <label for="name">Nom</label>
-              <input class="input" id="name" name="Nom" type="text" placeholder="Ton nom" required />
+              <input class="input" id="name" name="Nom" type="text" placeholder="Votre nom" required />
             </div>
             <div class="field">
               <label for="email">Contact</label>
-              <input class="input" id="email" name="Contact" type="text" placeholder="E-mail / Instagram / téléphone" required />
+              <input class="input" id="email" name="Contact" type="text" placeholder="E-mail ou téléphone" required />
             </div>
             <div class="field">
               <label for="project">Projet</label>
-              <textarea class="input" id="project" name="Projet" placeholder="Ton activité, ce que tu aimerais montrer, où la vidéo sera diffusée..." required></textarea>
+              <textarea class="input" id="project" name="Projet" placeholder="Votre activité, ce que vous aimeriez montrer, où la vidéo sera diffusée..." required></textarea>
             </div>
-            <p class="form-note" data-form-sent hidden>Message envoyé. Je te réponds dès que possible.</p>
+            <p class="form-note" data-form-sent hidden>Message envoyé. Je vous réponds dès que possible.</p>
             <button class="btn btn--light" type="submit">Envoyer</button>
           </form>
         </div>
       </section>
 
       <footer class="footer">
-        <span>La Vision — ATK Music</span>
-        
+        <span>La Vision · studio vidéo dans le Var — ATK Music</span>
       </footer>
     </main>
+
+    <div class="mobile-cta" aria-label="Contact rapide">
+      <a class="btn btn--accent" href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="#contact">Écrire</a>
+    </div>
+
     <script>
       const sentNote = document.querySelector('[data-form-sent]');
       if (sentNote && new URLSearchParams(window.location.search).get('message') === 'envoye') {
@@ -1007,6 +1212,32 @@
       } else {
         videos.forEach((video) => video.play().catch(() => {}));
       }
+
+      // Son du showreel
+      const soundBtn = document.querySelector('[data-sound-toggle]');
+      const showreel = document.querySelector('video[data-showreel]');
+      if (soundBtn && showreel) {
+        soundBtn.addEventListener('click', () => {
+          showreel.muted = !showreel.muted;
+          soundBtn.setAttribute('aria-pressed', String(!showreel.muted));
+          soundBtn.textContent = showreel.muted ? 'Activer le son' : 'Couper le son';
+        });
+      }
+
+      // Projets à plusieurs vidéos (Papa Croque)
+      document.querySelectorAll('[data-switch-for]').forEach((group) => {
+        const target = document.querySelector(`video[data-switch-target="${group.dataset.switchFor}"]`);
+        if (!target) return;
+        group.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            target.poster = btn.dataset.poster;
+            target.querySelector('source').src = btn.dataset.video;
+            target.load();
+            target.play().catch(() => {});
+          });
+        });
+      });
     </script>
   </body>
 </html>
