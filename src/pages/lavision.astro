@@ -16,64 +16,64 @@ const instagram = 'https://instagram.com/at_kama';
 // Logos : PNG blancs sur fond transparent, dans public/media/vision/logos/ (w et h = taille d'affichage).
 const clients = [
   {
+    "name": "TuneCore",
+    "logo": "/media/vision/logos/tunecore.png",
+    "w": 158,
+    "h": 27
+  },
+  {
     "name": "Oregon Productions",
     "logo": "/media/vision/logos/oregon-productions.png",
-    "w": 124,
-    "h": 61
-  },
-  {
-    "name": "Guide Sainte-Baume",
-    "logo": "/media/vision/logos/guide-sainte-baume.png",
-    "w": 126,
-    "h": 60
-  },
-  {
-    "name": "Arts...Monie éditions",
-    "logo": "/media/vision/logos/arts-monie-editions.png",
-    "w": 90,
-    "h": 66
-  },
-  {
-    "name": "Papa Croque",
-    "logo": "/media/vision/logos/papa-croque.png",
-    "w": 67,
-    "h": 66
-  },
-  {
-    "name": "Sushi Pearl",
-    "logo": "/media/vision/logos/sushi-pearl.png",
-    "w": 105,
-    "h": 66
-  },
-  {
-    "name": "Kobalt Tattoo",
-    "logo": "/media/vision/logos/kobalt-tattoo.png",
-    "w": 30,
-    "h": 66
-  },
-  {
-    "name": "Atelier Tekniika",
-    "logo": "/media/vision/logos/atelier-tekniika.png",
-    "w": 45,
-    "h": 66
+    "w": 107,
+    "h": 53
   },
   {
     "name": "École de la 2e chance du Var",
     "logo": "/media/vision/logos/e2c-var.png",
-    "w": 63,
-    "h": 66
+    "w": 61,
+    "h": 64
   },
   {
     "name": "Groover",
     "logo": "/media/vision/logos/groover.png",
-    "w": 200,
-    "h": 32
+    "w": 145,
+    "h": 23
   },
   {
-    "name": "TuneCore",
-    "logo": "/media/vision/logos/tunecore.png",
-    "w": 200,
-    "h": 35
+    "name": "Guide Sainte-Baume",
+    "logo": "/media/vision/logos/guide-sainte-baume.png",
+    "w": 137,
+    "h": 61
+  },
+  {
+    "name": "Kobalt Tattoo",
+    "logo": "/media/vision/logos/kobalt-tattoo.png",
+    "w": 28,
+    "h": 62
+  },
+  {
+    "name": "Papa Croque",
+    "logo": "/media/vision/logos/papa-croque.png",
+    "w": 56,
+    "h": 55
+  },
+  {
+    "name": "Arts...Monie éditions",
+    "logo": "/media/vision/logos/arts-monie-editions.png",
+    "w": 86,
+    "h": 63
+  },
+  {
+    "name": "Atelier Tekniika",
+    "logo": "/media/vision/logos/atelier-tekniika.png",
+    "w": 40,
+    "h": 59
+  },
+  {
+    "name": "Sushi Pearl",
+    "logo": "/media/vision/logos/sushi-pearl.png",
+    "w": 102,
+    "h": 64
   }
 ];
 
@@ -860,19 +860,24 @@ const works = [
       .clients { padding: clamp(28px, 3.6vw, 44px) 0; border-bottom: 1px solid var(--line); }
       .clients .label { display: block; margin: 0 var(--pad) 26px; }
       .marquee {
+        --cell: 190px; --k: 1;
         overflow: hidden;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
       }
       .marquee__track {
         margin: 0; padding: 0; list-style: none;
         display: flex; align-items: center; width: max-content;
-        animation: marquee 55s linear infinite;
+        animation: marquee 60s linear infinite;
+        will-change: transform; backface-visibility: hidden; transform: translate3d(0, 0, 0);
       }
       .marquee:hover .marquee__track { animation-play-state: paused; }
-      .marquee__track li { flex: none; display: grid; place-items: center; height: 70px; padding: 0 clamp(26px, 3.4vw, 46px); }
-      .marquee__track img { display: block; max-width: none; opacity: 0.86; }
-      @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .marquee__track li { flex: 0 0 var(--cell); width: var(--cell); height: 72px; display: grid; place-items: center; }
+      .marquee__track img {
+        display: block; max-width: none; opacity: 0.9;
+        width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k));
+      }
+      @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
       @media (prefers-reduced-motion: reduce) {
         .marquee { -webkit-mask-image: none; mask-image: none; }
         .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 18px; }
@@ -934,9 +939,9 @@ const works = [
 
       @media (max-width: 900px) {
         .entries { grid-template-columns: 1fr; }
-        .marquee__track { animation-duration: 40s; }
-        .marquee__track li { height: 60px; padding: 0 22px; }
-        .marquee__track img { transform: scale(0.86); }
+        .marquee { --cell: 138px; --k: 0.78; }
+        .marquee__track { animation-duration: 46s; }
+        .marquee__track li { height: 58px; }
         .feature { margin-right: var(--pad); }
         .mobile-cta {
           position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -1012,7 +1017,7 @@ const works = [
           <ul class="marquee__track">
             {[0, 1].map((copy) => clients.map((c) => (
               <li aria-hidden={copy === 1 ? 'true' : undefined}>
-                <img src={c.logo} alt={copy === 0 ? c.name : ''} width={c.w} height={c.h} loading="lazy" decoding="async" />
+                <img src={c.logo} alt={copy === 0 ? c.name : ''} width={c.w} height={c.h} style={`--w:${c.w}px;--h:${c.h}px`} loading="eager" decoding="sync" />
               </li>
             )))}
           </ul>
